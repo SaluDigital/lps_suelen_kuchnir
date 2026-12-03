@@ -1,0 +1,20 @@
+IMAGENS DA LANDING PAGE — basta salvar os arquivos nesta pasta com os nomes abaixo.
+Enquanto um arquivo não existir, a página mostra um espaço reservado com o símbolo da marca.
+Recomendado: JPG otimizado (qualidade 75–80) ou converter para WebP e trocar a extensão no HTML.
+
+ARQUIVO                    USO                                   PROPORÇÃO / TAMANHO SUGERIDO
+hero-dra-suelen.jpg        1ª dobra – foto da Dra. no consultório  4:5  (720 x 900)   — até ~150 KB
+urgencias.jpg              Card "Urgências odontológicas"        4:3  (800 x 600)
+extracoes-sisos.jpg        Card "Extrações dentárias e sisos"    4:3  (800 x 600)
+restauracoes.jpg           Card "Restaurações dentárias"         4:3  (800 x 600)
+clinica-geral.jpg          Card "Clínica geral e prevenção"      3:2  (480 x 320)
+limpeza.jpg                Card "Limpeza e profilaxia"           3:2  (480 x 320)
+clareamento.jpg            Card "Clareamento dental"             3:2  (480 x 320)
+lentes-resina.jpg          Card "Lentes em resina"               3:2  (480 x 320)
+proteses.jpg               Card "Próteses dentárias"             3:2  (480 x 320)
+sobre-dra-suelen.jpg       4ª dobra – retrato da Dra.            4:5  (640 x 800)
+sobre-consultorio.jpg      4ª dobra – foto menor sobreposta      1:1  (400 x 400)
+consultorio-1.jpg          5ª dobra – estrutura do consultório   4:3  (800 x 600)
+consultorio-2.jpg          5ª dobra – estrutura do consultório   4:3  (800 x 600)
+consultorio-3.jpg          5ª dobra – estrutura do consultório   4:3  (800 x 600)
+og-image.jpg               Imagem de compartilhamento (redes)    1200 x 630
