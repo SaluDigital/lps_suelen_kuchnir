@@ -214,7 +214,7 @@ strong { font-weight: 600; }
 
 .hero__title {
   font-family: var(--serif); font-weight: 600; color: var(--brown-dark);
-  font-size: clamp(2.35rem, 1.5rem + 3.2vw, 4rem); line-height: 1.04; letter-spacing: -.015em;
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); line-height: .98; letter-spacing: -.015em;
   margin-bottom: 22px;
 }
 .hl-time {
@@ -693,7 +693,7 @@ strong { font-weight: 600; }
 
 @media (max-width: 420px) {
   .hide-xs { display: none; }
-  .hero__title { font-size: 2.15rem; }
+  .hero__title { font-size: 2rem; }
   .diff-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr; }
   .stat { display: flex; align-items: center; gap: 14px; }
