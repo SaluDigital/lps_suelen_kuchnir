@@ -12,7 +12,7 @@
   var CONFIG = {
     whatsapp: '5541984341556',       // validar número antes da publicação
     phone: '+5541984341556',
-    message: 'Olá! Vim pelo site da Dra. Suelen Kuchnir e gostaria de verificar a disponibilidade de atendimento odontológico.',
+    message: 'Olá! Vim pelo Google e gostaria de verificar a disponibilidade de atendimento odontológico com a Dra. Suelen Kuchnir',
     paramKeys: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'],
     storageKey: 'sk_attribution',
     storageDays: 90
@@ -284,6 +284,113 @@
         if (entries[0].isIntersecting) { load(); obs.disconnect(); }
       }, { rootMargin: '300px' }).observe(frame);
     } else { load(); }
+  })();
+
+  /* ---------------- Faixa de sorrisos (setas) ---------------- */
+  (function smilesStrip() {
+    var wrap = document.querySelector('.smiles__wrap');
+    if (!wrap) return;
+    var track = wrap.querySelector('.smiles__grid');
+    var prev = wrap.querySelector('.smiles__arrow--prev');
+    var next = wrap.querySelector('.smiles__arrow--next');
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 4;
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft >= max;
+    }
+    function step(dir) { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' }); }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    track.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', update); });
+    update();
+
+    // Rotação automática: avança uma foto a cada 3,5 s e volta ao início no fim.
+    // Pausa ao passar o mouse, tocar, focar com o teclado ou quando a seção sai da tela.
+    if (reduceMotion) return;
+    var timer = null, paused = false, visible = false, resumeT;
+    function advance() {
+      var pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      var base = track.getBoundingClientRect().left + pad;
+      var items = track.querySelectorAll('.smile');
+      if (track.scrollWidth - track.clientWidth - track.scrollLeft < 60) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+        return;
+      }
+      for (var i = 0; i < items.length; i++) {
+        var d = items[i].getBoundingClientRect().left - base;
+        if (d > 5) { track.scrollBy({ left: d, behavior: 'smooth' }); return; }
+      }
+    }
+    function start() { stop(); if (!paused && visible) timer = setInterval(advance, 3500); }
+    function stop() { clearInterval(timer); timer = null; }
+    function pause() { paused = true; stop(); clearTimeout(resumeT); }
+    function resume(delay) { clearTimeout(resumeT); resumeT = setTimeout(function () { paused = false; start(); }, delay || 0); }
+
+    wrap.addEventListener('mouseenter', pause);
+    wrap.addEventListener('mouseleave', function () { resume(600); });
+    wrap.addEventListener('focusin', pause);
+    wrap.addEventListener('focusout', function () { resume(600); });
+    track.addEventListener('touchstart', pause, { passive: true });
+    track.addEventListener('touchend', function () { resume(5000); }, { passive: true });
+    [prev, next].forEach(function (b) { b.addEventListener('click', function () { pause(); resume(6000); }); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) start(); else stop();
+      }, { threshold: 0.3 }).observe(wrap);
+    } else { visible = true; start(); }
+  })();
+
+  /* ---------------- Lightbox da galeria ---------------- */
+  (function lightbox() {
+    var box = document.getElementById('lightbox');
+    var triggers = document.querySelectorAll('[data-gallery] [data-full]');
+    if (!box || !triggers.length) return;
+    var img = box.querySelector('.lightbox__img');
+    var items = [], current = 0, lastFocus = null;
+
+    function show(i) {
+      current = (i + items.length) % items.length;
+      var src = items[current];
+      img.src = src.dataset.full;
+      img.alt = src.querySelector('img').alt;
+    }
+    function open(group, el) {
+      items = Array.prototype.slice.call(group.querySelectorAll('[data-full]'));
+      lastFocus = document.activeElement;
+      show(items.indexOf(el)); box.hidden = false; document.body.style.overflow = 'hidden';
+      box.querySelector('.lightbox__close').focus();
+    }
+    function close() {
+      box.hidden = true; document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    Array.prototype.forEach.call(triggers, function (el) {
+      el.addEventListener('click', function () { open(el.closest('[data-gallery]'), el); });
+    });
+    box.querySelector('.lightbox__close').addEventListener('click', close);
+    box.querySelector('.lightbox__nav--prev').addEventListener('click', function () { show(current - 1); });
+    box.querySelector('.lightbox__nav--next').addEventListener('click', function () { show(current + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
   })();
 
   /* ---------------- Dica do botão flutuante ---------------- */
