@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap">
-  <link rel="preload" as="image" href="assets/img/hero-dra-suelen.jpg">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero-dra-suelen.webp" imagesrcset="assets/img/hero-dra-suelen-600.webp 600w, assets/img/hero-dra-suelen.webp 960w" imagesizes="(max-width: 720px) 90vw, 470px">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -44,7 +44,7 @@
     "@type": "Dentist",
     "name": "Dra. Suelen Kuchnir – Cirurgiã-dentista",
     "description": "Dentista no Água Verde, Curitiba. Atendimento para dor de dente, urgências odontológicas, extrações, restaurações e tratamentos estéticos até as 21h30.",
-    "image": "assets/img/hero-dra-suelen.jpg",
+    "image": "assets/img/hero-dra-suelen.webp",
     "logo": "assets/logo.svg",
     "telephone": "+55 41 98434-1556",
     "email": "suelenkuchnir20@gmail.com",
@@ -108,18 +108,6 @@
     </div>
   </div>
 
-  <!-- ===================== CABEÇALHO (sem menu) ===================== -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="#inicio" class="header__logo" aria-label="Dra. Suelen Kuchnir – Cirurgiã-dentista">
-        <img src="assets/logo-horizontal.svg" alt="Dra. Suelen Kuchnir – Cirurgiã-dentista" width="220" height="40">
-      </a>
-      <a href="#" class="btn btn--wa btn--sm" data-wa data-cta="header">
-        <svg class="i"><use href="#i-whatsapp"/></svg><span><span class="hide-xs">Agendar pelo </span>WhatsApp</span>
-      </a>
-    </div>
-  </header>
-
   <main id="inicio">
 
     <!-- ===================== 1ª DOBRA — HERO ===================== -->
@@ -131,6 +119,8 @@
 
       <div class="container hero__grid">
         <div class="hero__copy">
+          <img class="hero__logo reveal" src="assets/logo-horizontal.svg" alt="Dra. Suelen Kuchnir – Cirurgiã-dentista" width="300" height="54">
+
           <span class="tag reveal">
             <span class="tag__dot"></span> Dentista no Água Verde – Curitiba
           </span>
@@ -138,12 +128,6 @@
           <h1 class="hero__title reveal" data-delay="1">
             Está com dor de dente? Atendimento odontológico <em class="hl-time">até as 21h30</em> em Curitiba.
           </h1>
-
-          <ul class="hero__info reveal" data-delay="2">
-            <li class="info-pill info-pill--strong"><svg class="i"><use href="#i-clock"/></svg> Atendimento até as 21h30</li>
-            <li class="info-pill"><svg class="i"><use href="#i-pin"/></svg> Água Verde – Curitiba</li>
-            <li class="info-pill"><svg class="i"><use href="#i-calendar"/></svg> Mediante disponibilidade</li>
-          </ul>
 
           <div class="hero__cta reveal" data-delay="3">
             <a href="#" class="btn btn--primary btn--lg btn--pulse" data-wa data-cta="hero">
@@ -157,39 +141,14 @@
           <p class="hero__sub reveal" data-delay="3">
             Conte com a <strong>Dra. Suelen Kuchnir</strong> para atendimentos de urgência, tratamentos odontológicos e cuidados com o seu sorriso, inclusive após o horário comercial.
           </p>
-
-          <ul class="hero__list reveal" data-delay="4">
-            <li><span class="check"><svg class="i"><use href="#i-check"/></svg></span> Dor de dente e urgências odontológicas</li>
-            <li><span class="check"><svg class="i"><use href="#i-check"/></svg></span> Dentes quebrados e restaurações</li>
-            <li><span class="check"><svg class="i"><use href="#i-check"/></svg></span> Extrações dentárias e sisos</li>
-            <li><span class="check"><svg class="i"><use href="#i-check"/></svg></span> Tratamentos clínicos e estéticos</li>
-          </ul>
-
-          <!-- TODO: inserir nota real, estrelas e quantidade de avaliações do Google Meu Negócio -->
-          <a class="g-rating reveal" data-delay="5" href="#avaliacoes">
-            <svg class="g-rating__logo"><use href="#i-google"/></svg>
-            <span class="g-rating__score todo">[nota]</span>
-            <span class="stars" aria-label="Avaliação no Google">
-              <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
-            </span>
-            <span class="g-rating__count"><span class="todo">[XX]</span> avaliações no Google</span>
-          </a>
         </div>
 
         <div class="hero__media reveal reveal--zoom" data-delay="2">
           <div class="arch" data-parallax="0.06">
             <figure class="ph ph--arch" data-label="Foto da Dra. Suelen no consultório">
-              <img src="assets/img/hero-dra-suelen.jpg" alt="Dra. Suelen Kuchnir, cirurgiã-dentista, em seu consultório no Água Verde, Curitiba" width="720" height="900" fetchpriority="high" onerror="this.remove()">
+              <img src="assets/img/hero-dra-suelen.webp" srcset="assets/img/hero-dra-suelen-600.webp 600w, assets/img/hero-dra-suelen.webp 960w" sizes="(max-width: 720px) 90vw, 470px" alt="Dra. Suelen Kuchnir, cirurgiã-dentista, em seu consultório no Água Verde, Curitiba" width="960" height="1200" fetchpriority="high" onerror="this.remove()">
             </figure>
             <span class="arch__ring" aria-hidden="true"></span>
-          </div>
-
-          <div class="float-card float-card--time" aria-hidden="true">
-            <div class="mini-clock"><span class="mini-clock__h"></span><span class="mini-clock__m"></span></div>
-            <div>
-              <small>Horário estendido</small>
-              <strong>Até 21h30</strong>
-            </div>
           </div>
 
           <div class="float-card float-card--doc">
@@ -382,14 +341,14 @@
         <div class="about__media reveal reveal--left">
           <div class="about__frame" data-parallax="0.05">
             <figure class="ph ph--tall" data-label="Foto da Dra. Suelen (retrato)">
-              <img src="assets/img/sobre-dra-suelen.jpg" alt="Retrato da Dra. Suelen Kuchnir" width="640" height="800" loading="lazy" onerror="this.remove()">
+              <img src="assets/img/sobre-dra-suelen.webp" alt="Dra. Suelen Kuchnir atendendo um paciente no consultório" width="800" height="1000" loading="lazy" onerror="this.remove()">
             </figure>
           </div>
           <figure class="ph about__small" data-label="Foto no consultório">
-            <img src="assets/img/sobre-consultorio.jpg" alt="Dra. Suelen Kuchnir atendendo no consultório" width="400" height="400" loading="lazy" onerror="this.remove()">
+            <img src="assets/img/sobre-consultorio.webp" alt="Dra. Suelen Kuchnir mostrando o resultado de um tratamento odontológico" width="500" height="500" loading="lazy" onerror="this.remove()">
           </figure>
           <div class="about__seal" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="about__seal-text"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">CUIDAR DE SORRISOS • CUIDAR DE HISTÓRIAS •</textPath></text></svg>
+            <svg viewBox="0 0 120 120" class="about__seal-text"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ" textLength="286" lengthAdjust="spacing">CUIDAR DE SORRISOS • CUIDAR DE HISTÓRIAS • </textPath></text></svg>
             <img src="assets/simbolo-branco.svg" alt="" width="44" height="44">
           </div>
         </div>
@@ -431,17 +390,16 @@
     </section>
 
     <!-- ===================== AVALIAÇÕES DO GOOGLE ===================== -->
-    <!-- TODO: substituir todos os campos marcados com [ ] por dados reais do Google Meu Negócio -->
     <section class="section reviews" id="avaliacoes">
       <div class="container reviews__grid">
         <div class="reviews__summary reveal reveal--left">
           <span class="eyebrow eyebrow--light">Avaliações do Google</span>
           <h2 class="section-title section-title--light">A confiança de quem já passou pelo <em>nosso atendimento</em></h2>
           <div class="score">
-            <span class="score__value todo">[nota]</span>
+            <span class="score__value">5,0</span>
             <div>
               <span class="stars stars--lg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-              <small><span class="todo">[XX]</span> avaliações no Google</small>
+              <small>Nota no Google</small>
             </div>
           </div>
           <div class="reviews__actions">
@@ -457,26 +415,26 @@
         <div class="reviews__slider reveal" data-delay="2">
           <div class="slider" id="reviewSlider">
             <div class="slider__track">
-              <!-- Repetir o bloco .review para cada avaliação real -->
+              <!-- Avaliações reais do Google Meu Negócio -->
               <article class="review">
-                <header><span class="avatar">A</span><div><strong class="todo">[Nome do paciente]</strong><small class="todo">[há X semanas]</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
+                <header><span class="avatar">D</span><div><strong>Duda</strong><small>Avaliação no Google</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
                 <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-                <p class="todo">[Inserir depoimento real do Google Meu Negócio]</p>
+                <p>O ambiente é super aconchegante, o atendimento impecável e a doutora é muito atenciosa.<br>E o cheirinho desse lugar é simplesmente único, só quem conhece sabe! Eu amo a experiência de estar lá!! 💜</p>
               </article>
               <article class="review">
-                <header><span class="avatar">B</span><div><strong class="todo">[Nome do paciente]</strong><small class="todo">[há X semanas]</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
+                <header><span class="avatar">V</span><div><strong>Vitor Nunes</strong><small>Avaliação no Google</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
                 <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-                <p class="todo">[Inserir depoimento real do Google Meu Negócio]</p>
+                <p>O atendimento é excelente e o ambiente muito agradável, desde a recepção perfumada até o capuccino oferecido ao final da consulta.<br><br>Durante mais de 30 anos fui atendido pelo mesmo dentista, mas a Dra. Suelen me surpreendeu positivamente. Foi a MELHOR limpeza dentária que já fiz: o procedimento foi totalmente indolor. Todo o cuidado durante o tratamento: cadeira com massagem, protetor labial, certamente contribuíram para a percepção positiva e o excelente resultado.</p>
               </article>
               <article class="review">
-                <header><span class="avatar">C</span><div><strong class="todo">[Nome do paciente]</strong><small class="todo">[há X semanas]</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
+                <header><span class="avatar">R</span><div><strong>Ruan Pereira dos Santos</strong><small>Avaliação no Google</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
                 <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-                <p class="todo">[Inserir depoimento real do Google Meu Negócio]</p>
+                <p>Incrível, atendimento rápido, atencioso, super indico.</p>
               </article>
               <article class="review">
-                <header><span class="avatar">D</span><div><strong class="todo">[Nome do paciente]</strong><small class="todo">[há X semanas]</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
+                <header><span class="avatar">G</span><div><strong>Gabriel Santos</strong><small>Avaliação no Google</small></div><svg class="review__g"><use href="#i-google"/></svg></header>
                 <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-                <p class="todo">[Inserir depoimento real do Google Meu Negócio]</p>
+                <p>Ótimo atendimento!<br>A Dra Suelen é muito simpática.</p>
               </article>
             </div>
           </div>

@@ -114,7 +114,7 @@
 
   function onScroll() {
     var y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 20);
+    if (header) header.classList.toggle('is-scrolled', y > 20);
     if (mobileBar && heroCta) {
       var past = heroCta.getBoundingClientRect().bottom < 0;
       mobileBar.classList.toggle('is-visible', past);

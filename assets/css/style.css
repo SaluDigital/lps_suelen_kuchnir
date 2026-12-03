@@ -201,6 +201,7 @@ strong { font-weight: 600; }
 
 .hero__grid { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
 .hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero__logo { height: 58px; width: auto; margin-bottom: 30px; }
 
 .tag {
   display: inline-flex; align-items: center; gap: 10px;
@@ -430,7 +431,7 @@ strong { font-weight: 600; }
 .about__seal { position: absolute; left: -36px; top: 36px; width: 128px; height: 128px; border-radius: 50%; background: var(--brown); display: grid; place-items: center; box-shadow: var(--shadow); z-index: 3; }
 .about__seal img { width: 46px; height: auto; }
 .about__seal-text { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); animation: spin 22s linear infinite; }
-.about__seal-text text { fill: var(--gold-2); font-family: var(--sans); font-size: 9.6px; font-weight: 600; letter-spacing: 2.2px; }
+.about__seal-text text { fill: var(--gold-2); font-family: var(--sans); font-size: 8.4px; font-weight: 600; letter-spacing: 1px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .about__copy .section-title { margin-bottom: 24px; }
@@ -611,6 +612,7 @@ strong { font-weight: 600; }
   /* Mobile: título, horário, localização e CTA logo no início */
   .hero { padding: 28px 0 72px; }
   .hero__copy > * { order: 10; }
+  .hero__logo { order: 0; height: 44px; margin-bottom: 20px; }
   .hero__copy .tag { order: 1; margin-bottom: 14px; font-size: 10.5px; letter-spacing: .12em; }
   .hero__title { order: 2; margin-bottom: 16px; }
   .hero__info { order: 3; margin-bottom: 18px; gap: 8px; }
@@ -709,3 +711,25 @@ strong { font-weight: 600; }
 /* contextos de empilhamento para pseudo-elementos decorativos */
 .hero__title, .arch, .about__frame, .about__quote { position: relative; isolation: isolate; }
 .cookie[hidden] { display: none; }
+
+/* ---------- Todos os botões de WhatsApp em verde ---------- */
+.btn[data-wa] {
+  background: linear-gradient(135deg, #2FE074, var(--wa) 50%, var(--wa-dark));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 14px 30px -12px rgba(29, 168, 81, .65);
+}
+.btn[data-wa]:hover { background: linear-gradient(135deg, var(--wa), var(--wa-dark)); box-shadow: 0 20px 40px -12px rgba(29, 168, 81, .75); }
+.btn[data-wa].btn--pulse, .btn[data-wa].btn--pulse-light { animation: pulseWa 2.6s infinite; }
+@keyframes pulseWa {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .5), 0 14px 30px -12px rgba(29, 168, 81, .65); }
+  70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 14px 30px -12px rgba(29, 168, 81, .65); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 14px 30px -12px rgba(29, 168, 81, .65); }
+}
+
+/* ---------- Botões de ligação em caramelo/dourado (combina com a marca e com o verde do WhatsApp) ---------- */
+.btn[data-tel], .mobile-bar .mobile-bar__call {
+  background: linear-gradient(135deg, #C9935F, #A8723F 50%, #7E5233);
+  color: #fff; border-color: transparent;
+  box-shadow: 0 14px 30px -12px rgba(126, 82, 51, .6);
+}
+.btn[data-tel]:hover { background: linear-gradient(135deg, #B8824F, #8C5C36); box-shadow: 0 20px 40px -12px rgba(126, 82, 51, .7); }

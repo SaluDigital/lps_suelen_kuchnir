@@ -3,7 +3,7 @@ Enquanto um arquivo não existir, a página mostra um espaço reservado com o s�
 Recomendado: JPG otimizado (qualidade 75–80) ou converter para WebP e trocar a extensão no HTML.
 
 ARQUIVO                    USO                                   PROPORÇÃO / TAMANHO SUGERIDO
-hero-dra-suelen.jpg        1ª dobra – foto da Dra. no consultório  4:5  (720 x 900)   — até ~150 KB
+hero-dra-suelen.webp       1ª dobra – OK (gerado a partir de hero.HEIC, + versão -600.webp)
 urgencias.jpg              Card "Urgências odontológicas"        4:3  (800 x 600)
 extracoes-sisos.jpg        Card "Extrações dentárias e sisos"    4:3  (800 x 600)
 restauracoes.jpg           Card "Restaurações dentárias"         4:3  (800 x 600)
