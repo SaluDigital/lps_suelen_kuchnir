@@ -393,13 +393,6 @@
     });
   })();
 
-  /* ---------------- Dica do botão flutuante ---------------- */
-  var waFloat = document.querySelector('.wa-float');
-  if (waFloat) {
-    setTimeout(function () { waFloat.classList.add('show-tip'); }, 6000);
-    setTimeout(function () { waFloat.classList.remove('show-tip'); }, 14000);
-  }
-
   /* ---------------- Aviso de cookies ---------------- */
   var cookie = document.getElementById('cookie');
   try {
